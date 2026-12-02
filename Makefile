@@ -54,5 +54,8 @@ runWasmSample:
 buildWasm:
 	./gradlew :commonSample:wasmJsBrowserDistribution $(params)
 
+testWasm:
+	./gradlew :library:wasmJsNodeTest $(params)
+
 updateWebDepsLocks:
-	./gradlew :kotlinUpgradeYarnLock :kotlinWasmUpgradeYarnLock $(params)
+	./gradlew :kotlinUpgradeYarnLock :kotlinWasmUpgradeYarnLock -PuseLocalLibrary=true --rerun-tasks $(params)
