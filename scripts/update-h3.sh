@@ -96,13 +96,16 @@ elif curl -fsS "https://registry.npmjs.org/h3-js/$H3_SEMVER" >/dev/null 2>&1; th
     echo "==> Pinning h3-js to $H3_SEMVER in library/build.gradle.kts"
     sed -i.bak -E "s|npm\\(\"h3-js\", \"[^\"]+\"\\)|npm(\"h3-js\", \"$H3_SEMVER\")|" library/build.gradle.kts
     rm library/build.gradle.kts.bak
-    # A changed npm dependency invalidates the committed lock file, and
-    # kotlinWasmStoreYarnLock then fails every wasm task until it is refreshed.
-    echo "==> Refreshing kotlin-js-store/yarn.lock"
-    ./gradlew --quiet kotlinWasmUpgradeYarnLock
 else
     echo "!!! h3-js $H3_SEMVER is not on npm; leaving the wasmJs pin at $CURRENT_H3_JS."
 fi
+
+# A changed npm dependency invalidates the committed lock file, and
+# kotlinWasmStoreYarnLock then fails every wasm task until it is refreshed. Run it
+# even when the pin did not move, so a lock left stale by an earlier change (or
+# generated with useLocalLibrary=false) is corrected too.
+echo "==> Refreshing kotlin-js-store/wasm/yarn.lock"
+make updateWebDepsLocks
 
 echo "==> Updating H3 version in README.md"
 sed -i.bak -E "/uber\\/h3\\/releases\\/tag/ s|v?[0-9]+\\.[0-9]+\\.[0-9]+|$H3_TAG|g" README.md

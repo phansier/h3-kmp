@@ -4,6 +4,9 @@ import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 import kotlin.apply
 import kotlin.jvm.java
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnLockMismatchReport
+import org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnPlugin
+import org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnRootExtension
 
 plugins {
     alias(libs.plugins.androidApplication) apply false
@@ -13,6 +16,15 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform) apply  false
     alias(libs.plugins.androidKmpLibrary) apply false
     alias(libs.plugins.vanniktech.mavenPublish) apply false
+}
+
+// The committed kotlin-js-store/wasm/yarn.lock is generated with useLocalLibrary=true.
+// With useLocalLibrary=false (Pages deploy) commonSample pulls the published library,
+// whose older h3-js pin can never match that lock, so only warn there.
+if (!providers.gradleProperty("useLocalLibrary").orNull.toBoolean()) {
+    plugins.withType<WasmYarnPlugin> {
+        the<WasmYarnRootExtension>().yarnLockMismatchReport = YarnLockMismatchReport.WARNING
+    }
 }
 
 subprojects {

@@ -10,7 +10,7 @@ A library to convert Uber's H3 geo-index to LatLng vertices and back for Kotlin 
 
 ## Instalation
 > [!NOTE]
-> Replace "0.0.8" with ![](https://img.shields.io/maven-central/v/io.github.phansier.h3/library?label=latest%20version)
+> Replace "0.0.9" with ![](https://img.shields.io/maven-central/v/io.github.phansier.h3/library?label=latest%20version)
 
 ### Gradle KMP
 
@@ -18,12 +18,12 @@ A library to convert Uber's H3 geo-index to LatLng vertices and back for Kotlin 
 kotlin {
    sourceSets {
       commonMain.dependencies {
-            implementation("io.github.phansier.h3:library:0.0.8")
+            implementation("io.github.phansier.h3:library:0.0.9")
             /*
             # or using version catalog:
             # libs.version.toml
             [versions]
-            h3 = "0.0.8"
+            h3 = "0.0.9"
             [libraries]
             h3 = { module = "io.github.phansier.h3:library", version.ref = "h3" }
             */
@@ -37,7 +37,7 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("io.github.phansier.h3:library:0.0.8")
+    implementation("io.github.phansier.h3:library:0.0.9")
     // implementation(libs.h3)
 }
 ```
@@ -67,7 +67,7 @@ val h3Index: String = geoToH3(H3LatLng(0.0, 0.0), res = 4).toHexString()
 
 The H3 C library is vendored as sources under `androidLibrary/src/main/cpp/h3lib/`, shared by the Android
 (NDK) and iOS (cinterop) targets. Current version:
-[v4.5.0](https://github.com/uber/h3/releases/tag/v4.5.0).
+[v4.6.0](https://github.com/uber/h3/releases/tag/v4.6.0).
 
 To bump it, on macOS with `cmake` installed (it rebuilds the committed `cinterop/h3/<target>/libh3.a`):
 

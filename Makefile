@@ -45,6 +45,13 @@ mavenCentralPublishLib:
 
 mavenCentralPublish: mavenCentralPublishAndroid mavenCentralPublishLib
 
+# Sets the new version everywhere (see scripts/bump-version.sh), then publishes it,
+# so the Pages deploy after the merge finds the artifact on Maven Central.
+#   make bumpAndPublish version=0.0.9
+bumpAndPublish:
+	./scripts/bump-version.sh $(version)
+	$(MAKE) mavenCentralPublish
+
 mavenLocalPublish:
 	./gradlew publishToMavenLocal
 
@@ -54,5 +61,8 @@ runWasmSample:
 buildWasm:
 	./gradlew :commonSample:wasmJsBrowserDistribution $(params)
 
+testWasm:
+	./gradlew :library:wasmJsNodeTest $(params)
+
 updateWebDepsLocks:
-	./gradlew :kotlinUpgradeYarnLock :kotlinWasmUpgradeYarnLock $(params)
+	./gradlew :kotlinUpgradeYarnLock :kotlinWasmUpgradeYarnLock -PuseLocalLibrary=true --rerun-tasks $(params)
